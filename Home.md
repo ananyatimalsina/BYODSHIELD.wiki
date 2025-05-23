@@ -64,11 +64,11 @@ flowchart TD
     D --> H[Validation job executes]
     H --> I[Query UniFi REST API for client status]
     I --> J{Is client connected?}
-    J -- No --> K[Log strike for user]
+    J -- No --> G
     J -- Yes --> L[No action needed]
     G --> M[Check if strike threshold exceeded]
-    K --> M
     M -- Yes --> N[Disable RADIUS account via UniFi REST API]
+    M -- No --> L
   end
 
   subgraph UniFi Controller
